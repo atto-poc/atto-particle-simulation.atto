@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Particle store, spatial grid, force evaluator, integrator. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Start with finite 2D particles and deterministic fixed-step integration; use uniform grid for neighbor lookup, compare to brute-force calculation and bound particle count.
+
+### Executable acceptance workload
+Run seeded particles, compare positions/forces to reference within tolerance; test coincident particles and boundary cases.
+
+### Formal obligations
+Finite state, neighbor completeness, conservation where model requires. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Particles/sec, step latency and spatial-index memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
